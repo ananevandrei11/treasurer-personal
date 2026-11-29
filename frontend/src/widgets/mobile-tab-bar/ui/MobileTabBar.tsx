@@ -15,7 +15,7 @@ export function MobileTabBar() {
   const pathname = usePathname()
   return (
     <nav className="fixed bottom-0 inset-x-0 z-40 border-t border-border bg-sidebar md:hidden">
-      <div className="flex h-[60px] items-center justify-around px-2">
+      <div className="flex h-15 items-center justify-around px-2">
         {tabs.map(({ href, label, Icon }) => {
           const active = pathname === href
           return (
@@ -33,7 +33,7 @@ export function MobileTabBar() {
                   active ? 'bg-muted' : '',
                 )}
               >
-                <Icon className={cn('size-[18px]', active && 'stroke-[2.5]')} />
+                <Icon className={cn('size-4.5', active && 'stroke-[2.5]')} />
               </div>
               <span>{label}</span>
             </Link>

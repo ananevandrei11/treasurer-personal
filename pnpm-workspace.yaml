@@ -1,3 +1,13 @@
 packages:
   - "frontend"
   - "backend"
+minimumReleaseAge: 0
+allowBuilds:
+  '@parcel/watcher': true
+  '@prisma/engines': true
+  '@scarf/scarf': false
+  bcrypt: true
+  better-sqlite3: true
+  cpu-features: true
+  prisma: true
+  ssh2: true

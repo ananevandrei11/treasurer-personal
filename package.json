@@ -2,10 +2,9 @@
   "name": "treasurer-personal",
   "private": true,
   "type": "module",
-  "packageManager": "pnpm@9.15.4",
+  "packageManager": "pnpm@12.23.0",
   "volta": {
-    "node": "22.15.0",
-    "pnpm": "9.15.4"
+    "node": "26.13.1"
   },
   "devDependencies": {
     "@bytebase/dbhub": "0.21.2",
