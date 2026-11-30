@@ -26,7 +26,7 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" className={cn('h-full font-sans', jakarta.variable)}>
-      <body className="h-full">{children}</body>
+      <body className="h-full mx-auto max-w-3xl px-4 py-8 md:px-8">{children}</body>
     </html>
   )
 }

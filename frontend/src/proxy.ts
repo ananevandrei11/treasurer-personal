@@ -7,7 +7,8 @@ const ACCESS_MAX_AGE = 60 * 15
 const REFRESH_MAX_AGE = 60 * 60 * 24 * 7
 const EXP_SKEW_SECONDS = 10
 
-const PUBLIC_PATHS = new Set(['/auth/login', '/auth/register'])
+// const PUBLIC_PATHS = new Set(['/auth/login', '/auth/register', '/admin'])
+const PROTECTED_PATHS = ['/dashboard'];
 
 const cookieOptions = (maxAge: number) =>
   ({
@@ -48,7 +49,12 @@ function redirectToLogin(request: NextRequest, clearRefresh: boolean) {
 }
 
 export async function proxy(request: NextRequest) {
-  if (PUBLIC_PATHS.has(request.nextUrl.pathname)) return NextResponse.next()
+  const { pathname } = request.nextUrl
+  const isProtected = PROTECTED_PATHS.some(
+    (path) => pathname === path || pathname.startsWith(`${path}/`)
+  )
+
+  if (!isProtected) return NextResponse.next()
 
   const accessToken = request.cookies.get(ACCESS_TOKEN)?.value
   if (isFresh(accessToken)) return NextResponse.next()
@@ -81,5 +87,5 @@ export async function proxy(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ['/((?!_next|api|favicon\\.ico|.*\\..*).*)'],
+  matcher: ['/((?!_next|api|favicon\\.ico|.*\\..*).*)', '/dashboard/((?!.*\\..*).*)'],
 }
