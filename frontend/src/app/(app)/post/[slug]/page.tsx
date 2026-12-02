@@ -5,6 +5,9 @@ import React from 'react'
 import config from '@payload-config'
 import { RichText } from '@payloadcms/richtext-lexical/react'
 import { notFound } from 'next/navigation'
+import { isPopulatedObject } from '@/modules/admin/lib'
+import { isPopulatedArray } from '@/modules/admin/lib/isPopulated'
+import { Badge } from '@/shared/ui/badge'
 
 export default async function Page({ params }: { params: Promise<{ slug: string }> }) {
   const slug = (await params).slug
@@ -30,13 +33,21 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
   }
 
   const postDocs = post.docs[0]
-  const category = typeof postDocs.category === 'object' ? postDocs.category : null
+  const category = isPopulatedObject(postDocs.category) ? postDocs.category : null
+  const author = isPopulatedObject(postDocs.author) ? postDocs.author : null
+  const tags = isPopulatedArray(postDocs.tags) ? postDocs.tags : []
 
   return (
     <div className="">
       <h1 className="text-2xl font-extrabold tracking-tight">{postDocs.title}</h1>
       <h2>{category?.title}</h2>
+      {author && <p>{author.email}</p>}
       {postDocs.content && <RichText data={postDocs.content} />}
+      {tags?.map((i) => (
+        <Badge key={i.id} variant="outline" colortype="pink">
+          {i.title}
+        </Badge>
+      ))}
     </div>
   )
 }

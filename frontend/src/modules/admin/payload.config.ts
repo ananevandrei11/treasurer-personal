@@ -9,6 +9,7 @@ import { UsersCollections } from '@/modules/admin/collections/Users'
 import { PageCollections } from '@/modules/admin/collections/Page'
 import { PostCollections } from './collections/Post'
 import { CategoryCollections } from './collections/Category'
+import { TagCollections } from './collections/Tags'
 
 const dirname = path.dirname(fileURLToPath(import.meta.url))
 export default buildConfig({
@@ -22,6 +23,7 @@ export default buildConfig({
     PageCollections,
     PostCollections,
     CategoryCollections,
+    TagCollections,
   ],
 
   // Your Payload secret - should be a complex and secure string, unguessable

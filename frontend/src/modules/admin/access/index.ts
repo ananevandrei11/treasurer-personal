@@ -1,1 +1,1 @@
-export { publishedOrLoggedIn } from './publishedOrLoggedIn'
+export { publishedOrLoggedIn, isCanChange, isViewer, isEditor, isSuperAdmin } from './roles'

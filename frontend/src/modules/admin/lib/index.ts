@@ -1,0 +1,1 @@
+export { isPopulatedObject } from './isPopulated'

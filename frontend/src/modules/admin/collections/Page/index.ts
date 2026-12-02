@@ -16,10 +16,12 @@ export const PageCollections: CollectionConfig = {
     },
     {
       type: 'richText',
-      name: 'content'
+      name: 'content',
     },
+
+    { name: 'tags', type: 'relationship', relationTo: 'tags', hasMany: true },
     slugField({
-      useAsSlug: 'slugSource'
+      useAsSlug: 'slugSource',
     }),
   ],
 }

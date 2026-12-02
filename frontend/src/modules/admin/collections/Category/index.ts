@@ -6,5 +6,8 @@ export const CategoryCollections: CollectionConfig = {
     read: () => true,
   },
   admin: { useAsTitle: 'title' },
-  fields: [{ name: 'title', type: 'text', required: true }],
+  fields: [
+    { name: 'title', type: 'text', required: true },
+    { name: 'posts', type: 'join', collection: 'posts', on: 'category' },
+  ],
 }
