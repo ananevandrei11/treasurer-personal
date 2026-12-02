@@ -10,11 +10,11 @@ export const PostCollections: CollectionConfig = {
   versions: { drafts: true },
   fields: [
     { name: 'title', type: 'text', required: true },
-    { name: 'slug of page', type: 'text', required: true, unique: true },
+    { name: 'slugSource', type: 'text', required: true, unique: true },
     { name: 'content', type: 'richText' },
     { name: 'category', type: 'relationship', relationTo: 'categories' },
     slugField({
-      useAsSlug: 'slug of page',
+      useAsSlug: 'slugSource',
     }),
   ],
 }

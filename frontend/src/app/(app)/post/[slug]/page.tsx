@@ -31,7 +31,6 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
 
   const postDocs = post.docs[0]
   const category = typeof postDocs.category === 'object' ? postDocs.category : null
-  console.log(postDocs)
 
   return (
     <div className="">

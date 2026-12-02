@@ -11,7 +11,7 @@ export const PageCollections: CollectionConfig = {
       type: 'text',
     },
     {
-      name: 'slug of page',
+      name: 'slugSource',
       type: 'text',
     },
     {
@@ -19,7 +19,7 @@ export const PageCollections: CollectionConfig = {
       name: 'content'
     },
     slugField({
-      useAsSlug: 'slug of page'
+      useAsSlug: 'slugSource'
     }),
   ],
 }

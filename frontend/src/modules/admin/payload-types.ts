@@ -175,7 +175,7 @@ export interface Media {
 export interface Page {
   id: number;
   title?: string | null;
-  'slug of page'?: string | null;
+  slugSource?: string | null;
   content?: {
     root: {
       type: string;
@@ -206,7 +206,7 @@ export interface Page {
 export interface Post {
   id: number;
   title: string;
-  'slug of page': string;
+  slugSource: string;
   content?: {
     root: {
       type: string;
@@ -376,7 +376,7 @@ export interface MediaSelect<T extends boolean = true> {
  */
 export interface PagesSelect<T extends boolean = true> {
   title?: T;
-  'slug of page'?: T;
+  slugSource?: T;
   content?: T;
   generateSlug?: T;
   slug?: T;
@@ -389,7 +389,7 @@ export interface PagesSelect<T extends boolean = true> {
  */
 export interface PostsSelect<T extends boolean = true> {
   title?: T;
-  'slug of page'?: T;
+  slugSource?: T;
   content?: T;
   category?: T;
   generateSlug?: T;
